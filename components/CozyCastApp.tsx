@@ -637,9 +637,13 @@ function CozyCastInner({ roomId }: InnerProps) {
     }
     if (p.getPlayerState() === 1) {
       p.pauseVideo();
-    } else {
-      p.playVideo();
+      return;
     }
+    if (!introMode && !ytVideoId(p) && queue.length > 0) {
+      startTrack(queue[0], true);
+      return;
+    }
+    p.playVideo();
   };
 
   const seekMax = durationSec > 0 && Number.isFinite(durationSec) ? durationSec : 600;
