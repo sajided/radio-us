@@ -1,7 +1,23 @@
 @import "tailwindcss";
 
+/* Industrial / Sony-style — light studio, ribbed black grille, silver panels, crimson PTT/needle */
 :root {
-  --background: #ffffff;
+  --industrial-ink: #0a0a0a;
+  --industrial-silver: #d4d4d4;
+  --industrial-silver-bright: #e5e7eb;
+  --industrial-silver-deep: #a3a3a3;
+  --industrial-silver-matte: #9ca3af;
+  --industrial-zinc-100: #f4f4f5;
+  --industrial-zinc-200: #e4e4e7;
+  --industrial-zinc-300: #d4d4d8;
+  --industrial-grille: #171717;
+  --industrial-grille-stripe: #262626;
+  --industrial-red: #dc2626;
+  --industrial-red-matte: #b91c1c;
+  --vintage-ink: var(--industrial-ink);
+  --vintage-silver: var(--industrial-silver);
+  --vintage-red: var(--industrial-red);
+  --background: #f4f4f5;
   --foreground: #171717;
 }
 
@@ -12,15 +28,232 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* 2.5D image scene (CozyCastApp + sony-tfm-110d-reference.png) */
+.radio-scene {
+  position: relative;
+}
+
+/* Cool off-white / studio backdrop */
+.vintage-desk {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse 120% 80% at 50% 20%, #fafafa 0%, #e4e4e7 45%, #d4d4d8 100%);
+}
+
+/* Brushed metal shell — no rivets, sharpish corners */
+.radio-chassis {
+  position: relative;
+  border-radius: 0.35rem;
+  background: linear-gradient(165deg, var(--industrial-silver-bright) 0%, #d4d4d8 40%, #a1a1aa 100%);
+  box-shadow: 0 1px 0 #fff inset, 0 4px 12px rgba(0, 0, 0, 0.12), 0 0 0 1px #0a0a0a;
+}
+
+/* Top branding strip (above main columns) */
+.radio-top-plate {
+  width: 100%;
+  background: linear-gradient(180deg, #e4e4e7 0%, #d4d4d8 100%);
+  border-bottom: 1px solid #0a0a0a;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: #0a0a0a;
+  text-align: center;
+  padding: 0.4rem 0.5rem 0.45rem;
+  font-size: 0.7rem;
+}
+
+/* Decorative side “knobs” (overflow chassis edges) */
+.radio-side-knob {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: -0.55rem;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #d4d4d8, #a1a1aa, #71717a, #a1a1aa, #d4d4d8);
+  box-shadow: 0 0 0 1px #0a0a0a, 0 2px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.radio-side-knob--left {
+  left: -0.4rem;
+}
+.radio-side-knob--right {
+  right: -0.4rem;
+}
+
+/* Harsh ribbed black speaker grille (horizontal stripes) */
+.radio-grille {
+  position: relative;
+  min-height: 10rem;
+  border-radius: 0.2rem;
+  border: 1px solid #0a0a0a;
+  background-color: var(--industrial-grille);
+  background-image: repeating-linear-gradient(
+    0deg,
+    #171717 0 3px,
+    #262626 3px 6px
+  );
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+/* Light inset panel (replaces “brass”) */
+.radio-dial-panel {
+  background: linear-gradient(180deg, var(--industrial-zinc-100) 0%, #e4e4e7 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid #0a0a0a;
+  border-radius: 0.25rem;
+}
+
+/* Main tuning window: light silver, vertical “bands” of scale text in markup */
+.radio-dial {
+  position: relative;
+  background: linear-gradient(90deg, #e4e4e7 0%, #d4d4d8 50%, #e4e4e7 100%);
+  border-radius: 0.2rem;
+  border: 1px solid #0a0a0a;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+  min-height: 10rem;
+}
+
+/* Mechanical buttons — black / silver */
+.radio-btn-rect {
+  border-radius: 0.12rem;
+  background: linear-gradient(180deg, #f4f4f5 0%, #a1a1aa 100%);
+  border: 1px solid #0a0a0a;
+  color: #0a0a0a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 1px 0 #fff inset, 0 2px 0 #52525b;
+  letter-spacing: 0.06em;
+}
+.radio-btn-rect:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.radio-btn-rect:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 0 0 #52525b;
+}
+.radio-btn-rect:disabled {
+  opacity: 0.45;
+}
+
+/* PTT: matte crimson, lives on grille */
+.radio-btn-ptt {
+  border-radius: 0.12rem;
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  border: 1px solid #7f1d1d;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 1px 0 #fca5a5 inset, 0 2px 0 #450a0a;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  font-family: var(--font-tuner), ui-monospace, monospace;
+}
+.radio-btn-ptt:active,
+.ptt-pressed {
+  background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+  transform: translateY(1px);
+}
+
+/* Toggle switches at bottom of panel (Queue / Search) */
+.radio-btn-toggle {
+  border-radius: 0.12rem;
+  background: linear-gradient(180deg, #e4e4e7 0%, #a1a1aa 100%);
+  border: 1px solid #0a0a0a;
+  color: #262626;
+  font-size: 0.7rem;
+  font-weight: 600;
+  box-shadow: 0 1px 0 #fff inset, 0 1px 0 #71717a;
+  letter-spacing: 0.12em;
+}
+.radio-btn-toggle--on {
+  background: linear-gradient(180deg, #262626 0%, #0a0a0a 100%);
+  color: #e4e4e7;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Vertical seek = bright red “needle” on thin track; horizontal input rotated */
+input[type="range"].radio-needle {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14rem;
+  height: 0.2rem;
+  background: #d4d4d8;
+  border-radius: 0;
+  border: none;
+  box-shadow: 0 0 0 1px #0a0a0a;
+}
+input[type="range"].radio-needle:disabled {
+  opacity: 0.5;
+}
+input[type="range"].radio-needle::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0.2rem;
+  height: 0.9rem;
+  background: var(--industrial-red);
+  border: none;
+  box-shadow: 0 0 0 1px #7f1d1d;
+  margin-top: -0.35rem;
+  border-radius: 0.02rem;
+}
+input[type="range"].radio-needle::-moz-range-thumb {
+  width: 0.2rem;
+  height: 0.9rem;
+  background: var(--industrial-red);
+  border: none;
+  box-shadow: 0 0 0 1px #7f1d1d;
+  border-radius: 0.02rem;
+}
+input[type="range"].radio-needle::-webkit-slider-runnable-track {
+  height: 0.2rem;
+  background: #a1a1aa;
+  border-radius: 0;
+}
+input[type="range"].radio-needle::-moz-range-track {
+  height: 0.2rem;
+  background: #a1a1aa;
+  border-radius: 0;
+}
+
+/* Legacy class name: hidden turntable / waveform stub */
+.cozy-tuner-face {
+  display: none;
+}
+
+.font-radio {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.font-tuner-mono {
+  font-family: var(--font-tuner), var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* subtle activity line in grille (optional) */
+.grille-activity {
+  width: 5rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #a3a3a3, transparent);
+  opacity: 0.35;
+  animation: grillePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes grillePulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.55;
+  }
 }
